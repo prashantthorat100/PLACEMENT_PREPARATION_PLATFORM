@@ -1,0 +1,24 @@
+.topbar {
+  height: 60px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; background: var(--bg2);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50;
+}
+.topbar-search { position: relative; flex: 1; max-width: 400px; }
+.search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text3); }
+.topbar-search input { padding-left: 2.2rem; height: 38px; font-size: 0.85rem; background: var(--bg3); border-color: transparent; }
+.topbar-search input:focus { border-color: var(--primary); }
+.topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+.icon-btn { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; color: var(--text2); cursor: pointer; transition: all 0.15s; }
+.icon-btn:hover { border-color: var(--primary); color: var(--primary-light); }
+.notif-badge { position: absolute; top: -4px; right: -4px; background: var(--danger); color: #fff; font-size: 0.65rem; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.notif-wrapper { position: relative; }
+.notif-dropdown { position: absolute; right: 0; top: 48px; width: 300px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); z-index: 200; padding: 0.75rem; }
+.notif-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text); }
+.notif-empty { color: var(--text3); font-size: 0.82rem; text-align: center; padding: 1rem 0; }
+.notif-item { padding: 0.6rem 0.5rem; border-radius: var(--radius-sm); margin-bottom: 2px; }
+.notif-item.unread { background: rgba(99,102,241,0.08); }
+.notif-msg { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.notif-sub { font-size: 0.75rem; color: var(--text3); margin-top: 0.1rem; }
+.topbar-user { display: flex; align-items: center; gap: 0.5rem; }
+.avatar-sm-placeholder { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: #fff; }
+.topbar-username { font-size: 0.85rem; font-weight: 500; color: var(--text2); }
