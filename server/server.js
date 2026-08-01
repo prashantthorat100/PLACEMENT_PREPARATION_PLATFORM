@@ -30,6 +30,9 @@ app.use('/api/coding', require('./routes/coding.routes'));
 app.use('/api/companies', require('./routes/company.routes'));
 app.use('/api/resume', require('./routes/resume.routes'));
 app.use('/api/admin', require('./routes/admin.routes'));
+app.use('/api/ai', require('./routes/ai.routes'));
+app.use('/api/todos', require('./routes/todo.routes'));
+app.use('/api/roadmap', require('./routes/roadmap.routes'));
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date().toISOString() }));

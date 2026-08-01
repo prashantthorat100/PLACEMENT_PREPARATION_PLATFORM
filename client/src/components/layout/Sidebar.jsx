@@ -4,7 +4,7 @@ import { logout } from '../../store/authSlice'
 import {
   LayoutDashboard, User, FileText, Map, Code2, Brain,
   Video, Building2, Kanban, BookOpen, Calendar,
-  Trophy, Star, Settings, Bot, LogOut, Zap
+  Trophy, Star, Settings, Bot, LogOut, Zap, ListTodo
 } from 'lucide-react'
 import './Sidebar.css'
 
@@ -20,6 +20,7 @@ const navItems = [
   { icon: Video,           label: 'Mock Interview',to: '/student/mock-interview' },
   { icon: Building2,       label: 'Companies',    to: '/student/companies' },
   { icon: Kanban,          label: 'Tracker',      to: '/student/tracker' },
+  { icon: ListTodo,        label: 'Task List',    to: '/student/todos' },
   { icon: BookOpen,        label: 'Resources',    to: '/student/resources' },
   { icon: Calendar,        label: 'Calendar',     to: '/student/calendar' },
   { icon: Trophy,          label: 'Leaderboard',  to: '/student/leaderboard' },

@@ -1,0 +1,207 @@
+.onboarding-card {
+  background: linear-gradient(135deg, var(--card), rgba(99, 102, 241, 0.05));
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  margin-bottom: 2rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.onboarding-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.onboarding-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.onboarding-title-group h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.onboarding-title-group p {
+  color: var(--text2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 650px;
+}
+
+.onboarding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--primary-light);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Circular Progress Chart */
+.onboarding-progress-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.circular-chart {
+  display: block;
+  margin: 10px auto;
+  max-width: 90px;
+  max-height: 90px;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: var(--bg3);
+  stroke-width: 2.8;
+}
+
+.circle-fill {
+  fill: none;
+  stroke: url(#gradient);
+  stroke: var(--primary);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.circular-chart .percentage {
+  fill: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.55em;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+
+/* Checklist */
+.onboarding-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+}
+
+.checklist-item.done {
+  border-color: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.checklist-item span {
+  color: var(--text);
+}
+
+.checklist-item.done span {
+  color: var(--text2);
+  text-decoration: line-through;
+}
+
+.step-icon {
+  flex-shrink: 0;
+}
+
+.done-icon {
+  color: var(--success);
+}
+
+.pending-icon {
+  color: var(--text3);
+}
+
+/* Footer */
+.onboarding-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.onboarding-benefits {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.benefit-pill {
+  font-size: 0.78rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text2);
+  font-weight: 500;
+}
+
+.onboarding-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .onboarding-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .onboarding-progress-circle {
+    align-self: center;
+  }
+  .onboarding-checklist {
+    grid-template-columns: 1fr;
+  }
+  .onboarding-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .onboarding-benefits {
+    flex-wrap: wrap;
+  }
+}

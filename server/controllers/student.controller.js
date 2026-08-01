@@ -1,6 +1,28 @@
 const Student = require('../models/Student');
 const Application = require('../models/Application');
 const Notification = require('../models/Notification');
+const ActivityLog = require('../models/ActivityLog');
+const Todo = require('../models/Todo');
+const Submission = require('../models/Submission');
+
+// Helper to calculate profile completion
+const calculateProfileCompletion = (student, user) => {
+  let score = 0;
+  let total = 100;
+  
+  if (user?.avatar) score += 10;
+  if (student?.phone) score += 10;
+  if (student?.college) score += 10;
+  if (student?.branch) score += 10;
+  if (student?.year) score += 10;
+  if (student?.cgpa > 0) score += 10;
+  if (student?.skills && student.skills.length > 0) score += 10;
+  if (student?.linkedIn) score += 10;
+  if (student?.github) score += 10;
+  if (student?.targetCompanies && student.targetCompanies.length > 0) score += 10;
+
+  return score;
+};
 
 // @route GET /api/student/dashboard
 exports.getDashboard = async (req, res) => {
@@ -9,25 +31,142 @@ exports.getDashboard = async (req, res) => {
       .populate('userId', 'name email avatar');
     if (!student) return res.status(404).json({ success: false, message: 'Student profile not found' });
 
+    // Update profile completion %
+    const completion = calculateProfileCompletion(student, student.userId);
+    if (student.profileCompletion !== completion) {
+      student.profileCompletion = completion;
+      await student.save();
+    }
+
     const applications = await Application.find({ studentId: student._id })
       .populate('companyId', 'name logo').sort({ createdAt: -1 }).limit(5);
 
     const notifications = await Notification.find({ userId: req.user._id, isRead: false })
       .sort({ createdAt: -1 }).limit(10);
 
+    // Fetch today's todos
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const todayTodos = await Todo.find({
+      userId: req.user._id,
+      $or: [
+        { completed: false },
+        { completedAt: { $gte: today, $lt: tomorrow } }
+      ]
+    }).sort({ order: 1, createdAt: -1 });
+
+    // Fetch heatmap data (last 365 days)
+    const oneYearAgo = new Date();
+    oneYearAgo.setDate(oneYearAgo.getDate() - 365);
+    const heatmapLogs = await ActivityLog.find({
+      userId: req.user._id,
+      date: { $gte: oneYearAgo }
+    }).sort({ date: 1 });
+
+    // Group heatmap logs by date string (YYYY-MM-DD)
+    const heatmapData = {};
+    heatmapLogs.forEach(log => {
+      const dateStr = log.date.toISOString().split('T')[0];
+      heatmapData[dateStr] = (heatmapData[dateStr] || 0) + log.count;
+    });
+
+    // Fetch weekly progress (last 7 days)
+    const startOfWeek = new Date();
+    startOfWeek.setDate(startOfWeek.getDate() - 6); // Last 7 days including today
+    startOfWeek.setHours(0, 0, 0, 0);
+
+    const weeklyLogs = await ActivityLog.find({
+      userId: req.user._id,
+      date: { $gte: startOfWeek }
+    });
+
+    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const weeklyDataMap = {};
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(startOfWeek);
+      d.setDate(d.getDate() + i);
+      const dayName = daysOfWeek[d.getDay()];
+      weeklyDataMap[dayName] = { day: dayName, problems: 0, hours: 0 };
+    }
+
+    weeklyLogs.forEach(log => {
+      const dayName = daysOfWeek[log.date.getDay()];
+      if (weeklyDataMap[dayName]) {
+        if (log.activityType === 'problem_solved') {
+          weeklyDataMap[dayName].problems += log.count;
+        } else if (log.activityType === 'study_session') {
+          weeklyDataMap[dayName].hours += log.count; // log.count holds study hours
+        }
+      }
+    });
+
+    const weeklyProgress = Object.values(weeklyDataMap);
+
+    // Fetch real DSA Topic Stats populated from Submissions
+    const submissions = await Submission.find({
+      studentId: student._id,
+      status: 'Accepted'
+    }).populate('problemId');
+
+    const topicStats = {};
+    submissions.forEach(sub => {
+      if (sub.problemId && sub.problemId.topics) {
+        sub.problemId.topics.forEach(t => {
+          topicStats[t] = (topicStats[t] || 0) + 1;
+        });
+      }
+    });
+
+    const dsaTopics = Object.keys(topicStats).map(topic => ({
+      topic,
+      solved: topicStats[topic]
+    })).sort((a, b) => b.solved - a.solved).slice(0, 6);
+
     const stats = {
-      placementReadiness: student.placementReadiness,
+      placementReadiness: student.placementReadiness || 0,
       resumeScore: student.resumeScore || 0,
-      streak: student.streak,
+      streak: student.streak || 0,
       companiesApplied: await Application.countDocuments({ studentId: student._id }),
-      mockInterviewsDone: student.mockInterviewsDone,
-      codingSolved: student.codingStats.solved,
-      cgpa: student.cgpa,
-      xp: student.xp,
-      level: student.level,
+      mockInterviewsDone: student.mockInterviewsDone || 0,
+      codingSolved: student.codingStats?.solved || 0,
+      cgpa: student.cgpa || 0,
+      xp: student.xp || 0,
+      level: student.level || 1,
+      profileCompletion: completion,
+      targetCompany: student.targetCompanies?.[0] || 'Not Set',
+      targetRole: student.targetRoles?.[0] || 'Not Set'
     };
 
-    res.json({ success: true, student, stats, applications, notifications });
+    // Calculate upcoming deadlines (e.g. applications deadline, mock interviews)
+    const upcomingEvents = [];
+    const pendingApps = await Application.find({
+      studentId: student._id,
+      deadline: { $gte: new Date() }
+    }).populate('companyId').sort({ deadline: 1 }).limit(3);
+
+    pendingApps.forEach(app => {
+      upcomingEvents.push({
+        title: `${app.companyId?.name || 'Company'} Deadline`,
+        date: app.deadline.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        type: 'deadline'
+      });
+    });
+
+    res.json({
+      success: true,
+      student,
+      stats,
+      applications,
+      notifications,
+      heatmapData,
+      weeklyProgress,
+      dsaTopics,
+      todayTodos,
+      upcomingEvents
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -102,3 +241,52 @@ exports.updateApplication = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+
+// @route POST /api/student/activity
+exports.addActivity = async (req, res) => {
+  try {
+    const { activityType, count, details } = req.body;
+    if (!activityType) return res.status(400).json({ success: false, message: 'Activity type is required' });
+    
+    const student = await Student.findOne({ userId: req.user._id });
+    if (!student) return res.status(404).json({ success: false, message: 'Student profile not found' });
+
+    const log = await ActivityLog.create({
+      userId: req.user._id,
+      activityType,
+      count: count || 1,
+      details,
+      date: new Date()
+    });
+
+    // Award XP based on activity type
+    let xpGained = 0;
+    if (activityType === 'problem_solved') {
+      xpGained = 50 * (count || 1);
+      student.codingStats.solved += (count || 1);
+    } else if (activityType === 'quiz_completed') {
+      xpGained = 30;
+    } else if (activityType === 'mock_interview') {
+      xpGained = 150;
+      student.mockInterviewsDone += 1;
+    } else if (activityType === 'study_session') {
+      xpGained = 20 * (count || 1); // 20 XP per hour
+    } else if (activityType === 'resume_update') {
+      xpGained = 40;
+    }
+
+    student.xp += xpGained;
+    // Simple level up formula: Level = Math.floor(sqrt(XP/100)) + 1
+    const newLevel = Math.floor(Math.sqrt(student.xp / 100)) + 1;
+    if (newLevel > student.level) {
+      student.level = newLevel;
+    }
+
+    await student.save();
+
+    res.status(201).json({ success: true, log, xpGained, currentXp: student.xp, currentLevel: student.level });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+

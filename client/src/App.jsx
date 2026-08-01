@@ -29,6 +29,7 @@ import LeaderboardPage from './pages/student/LeaderboardPage'
 import AchievementsPage from './pages/student/AchievementsPage'
 import SettingsPage from './pages/student/SettingsPage'
 import AIAssistantPage from './pages/student/AIAssistantPage'
+import TodoPage from './pages/student/TodoPage'
 
 // Admin
 import AdminLayout from './layouts/AdminLayout'
@@ -84,6 +85,7 @@ export default function App() {
           <Route path="leaderboard" element={<LeaderboardPage />} />
           <Route path="achievements" element={<AchievementsPage />} />
           <Route path="ai-assistant" element={<AIAssistantPage />} />
+          <Route path="todos" element={<TodoPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
 

@@ -1,0 +1,170 @@
+.college-search-container {
+  position: relative;
+  width: 100%;
+}
+
+.college-search-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-height: 42px;
+}
+
+.college-search-trigger:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.college-search-trigger.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.selected-value {
+  font-size: 0.88rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  padding-right: 0.5rem;
+}
+
+.placeholder-text {
+  color: var(--text3);
+}
+
+.arrow-icon {
+  color: var(--text3);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.arrow-icon.open {
+  transform: rotate(180deg);
+  color: var(--primary-light);
+}
+
+/* Dropdown body */
+.college-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+}
+
+.dropdown-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.search-icon {
+  color: var(--text3);
+  flex-shrink: 0;
+}
+
+.dropdown-search-input {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  outline: none;
+  width: 100%;
+}
+
+.dropdown-search-input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.dropdown-results {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* City Groups */
+.city-group {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.city-group:last-child {
+  border-bottom: none;
+}
+
+.city-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg3);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.city-group-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.college-option-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.college-option-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.college-option-item.selected {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.option-label {
+  font-size: 0.82rem;
+  color: var(--text2);
+  line-height: 1.4;
+}
+
+.college-option-item.selected .option-label {
+  color: var(--primary-light);
+  font-weight: 500;
+}
+
+.check-icon {
+  color: var(--primary-light);
+  flex-shrink: 0;
+}
+
+.no-results-msg {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text3);
+}
