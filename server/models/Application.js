@@ -2,11 +2,17 @@ const mongoose = require('mongoose');
 
 const applicationSchema = new mongoose.Schema({
   studentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Student', required: true },
-  companyId: { type: mongoose.Schema.Types.ObjectId, ref: 'Company', required: true },
+  // companyId is optional — students can track applications to any company (not just DB companies)
+  companyId: { type: mongoose.Schema.Types.ObjectId, ref: 'Company' },
+  // companyName is for manually-tracked companies not in DB
+  companyName: String,
   jobTitle: String,
+  jobLink: String,
+  salary: String,
+  location: String,
   status: {
     type: String,
-    enum: ['Interested','Applied','OA Scheduled','OA Cleared','Interview 1','Interview 2','HR Round','Offer Received','Rejected','Accepted'],
+    enum: ['Interested','Applied','OA','Interview','Offer','Rejected'],
     default: 'Interested'
   },
   statusTimeline: [{

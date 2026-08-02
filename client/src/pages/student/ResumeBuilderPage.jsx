@@ -84,6 +84,9 @@ export default function ResumeBuilderPage() {
   const [currentResume, setCurrentResume] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isAIAnalyzing, setIsAIAnalyzing] = useState(false);
+  const [aiAnalysis, setAIAnalysis] = useState(null);
+  const [showAIPanel, setShowAIPanel] = useState(false);
 
   // ATS score info
   const [scoreInfo, setScoreInfo] = useState({
@@ -143,9 +146,10 @@ export default function ResumeBuilderPage() {
   };
 
   const triggerATSAnalysis = async (resumeId) => {
+    if (!resumeId) return;
     setIsAnalyzing(true);
     try {
-      const res = await api.get(`/resume/analyze/${resumeId}`);
+      const res = await api.get(`/resume/${resumeId}/analyze`);
       if (res.data.success) {
         setScoreInfo({
           atsScore: res.data.atsScore,
@@ -162,6 +166,7 @@ export default function ResumeBuilderPage() {
       setIsAnalyzing(false);
     }
   };
+
 
   // Handle input change & auto save trigger
   const handleInputChange = (section, field, value) => {
@@ -574,7 +579,96 @@ export default function ResumeBuilderPage() {
                   ))
                 )}
               </div>
-              
+
+              {/* AI Deep Analysis button */}
+              <button
+                className="btn btn-ghost ai-deep-btn"
+                style={{ width: '100%', justifyContent: 'center', marginTop: '0.75rem', fontSize: '0.82rem' }}
+                onClick={async () => {
+                  if (!currentResume) return;
+                  setIsAIAnalyzing(true);
+                  setShowAIPanel(true);
+                  try {
+                    // Compile resume text for analysis
+                    const resumeText = [
+                      `Name: ${currentResume.personalInfo.name}`,
+                      `Summary: ${currentResume.personalInfo.summary}`,
+                      `Skills: ${currentResume.skills.technical} | Tools: ${currentResume.skills.tools}`,
+                      ...currentResume.experience.map(e => `Experience: ${e.role} at ${e.company} — ${e.description}`),
+                      ...currentResume.projects.map(p => `Project: ${p.name} — ${p.description}`),
+                    ].join('\n');
+                    const res = await api.post('/ai/analyze-resume', {
+                      resumeContent: resumeText,
+                      targetRole: currentResume.personalInfo.summary?.split(' ')?.[0]
+                    });
+                    if (res.data.success) {
+                      setAIAnalysis(res.data.analysis);
+                      toast.success('AI analysis complete!');
+                    }
+                  } catch (err) {
+                    toast.error('AI analysis failed: ' + (err.response?.data?.message || err.message));
+                  } finally {
+                    setIsAIAnalyzing(false);
+                  }
+                }}
+                disabled={isAIAnalyzing}
+              >
+                <Sparkles size={14} /> {isAIAnalyzing ? 'Analyzing with AI...' : '✨ Deep AI Analysis (Gemini)'}
+              </button>
+
+              {/* AI Analysis Results Panel */}
+              {showAIPanel && (
+                <div className="ai-analysis-panel">
+                  {isAIAnalyzing ? (
+                    <div style={{ textAlign: 'center', padding: '1rem', color: 'var(--text3)' }}>
+                      <div className="spinner animate-spin" style={{ margin: '0 auto 0.5rem' }} />
+                      <p style={{ fontSize: '0.78rem' }}>Gemini is analyzing your resume...</p>
+                    </div>
+                  ) : aiAnalysis ? (
+                    <>
+                      <div className="ai-score-row">
+                        <div className="ai-score-item">
+                          <span style={{ color: aiAnalysis.atsScore >= 70 ? '#10b981' : '#f59e0b' }}>{aiAnalysis.atsScore}</span>
+                          <label>ATS Score</label>
+                        </div>
+                        <div className="ai-score-item">
+                          <span style={{ color: aiAnalysis.overallScore >= 70 ? '#10b981' : '#f59e0b' }}>{aiAnalysis.overallScore}</span>
+                          <label>Overall</label>
+                        </div>
+                      </div>
+                      {aiAnalysis.keywordsMissing?.length > 0 && (
+                        <div className="ai-section">
+                          <p className="ai-section-label">🔑 Missing Keywords</p>
+                          <div className="keyword-chips">
+                            {aiAnalysis.keywordsMissing.slice(0, 8).map((k, i) => (
+                              <span key={i} className="keyword-chip missing">{k}</span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {aiAnalysis.suggestions?.length > 0 && (
+                        <div className="ai-section">
+                          <p className="ai-section-label">💡 AI Suggestions</p>
+                          {aiAnalysis.suggestions.slice(0, 4).map((s, i) => (
+                            <div key={i} className={`ai-suggestion ${s.type}`}>
+                              {s.type === 'critical' ? '🔴' : s.type === 'warning' ? '🟡' : 'ℹ️'} {s.message}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {aiAnalysis.strengthPoints?.length > 0 && (
+                        <div className="ai-section">
+                          <p className="ai-section-label">✅ Strengths</p>
+                          {aiAnalysis.strengthPoints.slice(0, 3).map((s, i) => (
+                            <div key={i} className="ai-strength">{s}</div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : null}
+                </div>
+              )}
+
               <button className="btn btn-primary download-btn" onClick={handleDownloadPDF} style={{ width: '100%', justifyContent: 'center', marginTop: '1rem' }}>
                 <Download size={16} /> Print / Export ATS PDF
               </button>

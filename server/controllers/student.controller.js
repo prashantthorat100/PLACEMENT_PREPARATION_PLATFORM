@@ -186,7 +186,13 @@ exports.getProfile = async (req, res) => {
 // @route PUT /api/student/profile
 exports.updateProfile = async (req, res) => {
   try {
-    const allowed = ['branch','year','section','cgpa','backlogs','phone','city','state','bio','linkedIn','github','portfolio','skills','targetRoles','targetCompanies','activeRoadmap'];
+    const allowed = [
+      'branch','year','section','cgpa','backlogs','phone','city','state','bio',
+      'linkedIn','github','portfolio','skills','targetRoles','targetCompanies','activeRoadmap',
+      // Missing fields now included:
+      'college','gender','dateOfBirth','graduationYear','codeforces','hackerrank',
+      'geeksforgeeks','leetcode','preferredLocation','careerGoal','interests'
+    ];
     const updates = {};
     allowed.forEach(key => { if (req.body[key] !== undefined) updates[key] = req.body[key]; });
 
@@ -290,3 +296,80 @@ exports.addActivity = async (req, res) => {
   }
 };
 
+// @route GET /api/student/leaderboard
+exports.getLeaderboard = async (req, res) => {
+  try {
+    const { college, branch, year, limit = 20 } = req.query;
+
+    // Find current student for rank context
+    const currentStudent = await Student.findOne({ userId: req.user._id }).populate('userId', 'name avatar');
+
+    // Build filter
+    const filter = {};
+    if (college) filter.college = new RegExp(college, 'i');
+    if (branch) filter.branch = branch;
+    if (year) filter.year = parseInt(year);
+
+    const students = await Student.find(filter)
+      .populate('userId', 'name avatar')
+      .sort({ xp: -1 })
+      .limit(parseInt(limit))
+      .lean();
+
+    const leaderboard = students.map((s, index) => ({
+      rank: index + 1,
+      name: s.userId?.name || 'Student',
+      avatar: s.userId?.avatar || null,
+      college: s.college || 'N/A',
+      branch: s.branch || 'N/A',
+      year: s.year || 'N/A',
+      xp: s.xp || 0,
+      level: s.level || 1,
+      codingSolved: s.codingStats?.solved || 0,
+      streak: s.streak || 0,
+      isCurrentUser: s.userId?._id?.toString() === req.user._id.toString()
+    }));
+
+    // Find current user rank even if not in top N
+    const myRank = await Student.countDocuments({ xp: { $gt: currentStudent?.xp || 0 }, ...filter }) + 1;
+
+    res.json({ success: true, leaderboard, myRank, myXP: currentStudent?.xp || 0 });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// @route GET /api/student/notifications
+exports.getNotifications = async (req, res) => {
+  try {
+    const notifications = await Notification.find({ userId: req.user._id })
+      .sort({ createdAt: -1 }).limit(20);
+    const unreadCount = await Notification.countDocuments({ userId: req.user._id, isRead: false });
+    res.json({ success: true, notifications, unreadCount });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// @route PUT /api/student/notifications/:id/read
+exports.markNotificationRead = async (req, res) => {
+  try {
+    await Notification.findOneAndUpdate(
+      { _id: req.params.id, userId: req.user._id },
+      { $set: { isRead: true } }
+    );
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// @route PUT /api/student/notifications/read-all
+exports.markAllNotificationsRead = async (req, res) => {
+  try {
+    await Notification.updateMany({ userId: req.user._id, isRead: false }, { $set: { isRead: true } });
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};

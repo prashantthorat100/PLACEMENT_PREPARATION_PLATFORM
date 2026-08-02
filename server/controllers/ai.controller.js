@@ -247,3 +247,151 @@ exports.regenerate = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+// @route  POST /api/ai/mock-interview (SSE streaming mock interview)
+exports.mockInterview = async (req, res) => {
+  const { answer, questionIndex = 0, sessionId, targetRole, targetCompany } = req.body;
+
+  try {
+    const student = await Student.findOne({ userId: req.user._id }).populate('userId', 'name');
+    const role = targetRole || student?.targetRoles?.[0] || 'Software Engineer';
+    const company = targetCompany || student?.targetCompanies?.[0] || 'General';
+
+    const currentSessionId = sessionId || uuidv4();
+
+    // Setup SSE
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    res.flushHeaders();
+
+    res.write(`data: ${JSON.stringify({ type: 'session', sessionId: currentSessionId })}\n\n`);
+
+    const genAI = getGenAI();
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+
+    let prompt;
+
+    if (!answer) {
+      // Generate first question or next question
+      prompt = `You are an interviewer at ${company} conducting a ${role} interview.
+Generate interview question #${questionIndex + 1} for this candidate:
+- Name: ${student?.userId?.name || 'Candidate'}
+- Branch: ${student?.branch || 'CS'}
+- Year: ${student?.year || '3'}
+- Skills: ${student?.skills?.map(s => s.name).join(', ') || 'Programming'}
+
+Generate ONE specific, realistic ${company} interview question appropriate for question #${questionIndex + 1}.
+Format:
+**Question ${questionIndex + 1}:** [The question]
+
+Keep it concise and practical. For Q1-2 use easier/medium questions, Q3-5 use harder questions.`;
+    } else {
+      // Evaluate the candidate's answer
+      prompt = `You are an expert ${company} interviewer evaluating a ${role} candidate's answer.
+
+**Previous Answer Submitted:**
+${answer}
+
+Provide structured feedback in this EXACT format:
+
+## ✅ What You Did Well
+[2-3 specific positives]
+
+## 🔧 Areas for Improvement
+[2-3 specific things to improve]
+
+## 💡 Ideal Answer Approach
+[Brief model answer outline]
+
+## 📊 Score: X/10
+[One line explanation of score]
+
+Be honest, constructive, and specific to ${company}'s standards.`;
+    }
+
+    const result = await model.generateContentStream(prompt);
+    let fullText = '';
+
+    for await (const chunk of result.stream) {
+      const text = chunk.text();
+      if (text) {
+        fullText += text;
+        res.write(`data: ${JSON.stringify({ type: 'chunk', text })}\n\n`);
+      }
+    }
+
+    res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
+    res.end();
+  } catch (err) {
+    console.error('Mock Interview Error:', err);
+    if (!res.headersSent) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+    res.write(`data: ${JSON.stringify({ type: 'error', message: err.message })}\n\n`);
+    res.end();
+  }
+};
+
+// @route  POST /api/ai/analyze-resume
+exports.analyzeResume = async (req, res) => {
+  const { resumeContent, targetRole } = req.body;
+
+  if (!resumeContent) {
+    return res.status(400).json({ success: false, message: 'Resume content is required' });
+  }
+
+  try {
+    const student = await Student.findOne({ userId: req.user._id });
+    const role = targetRole || student?.targetRoles?.[0] || 'Software Engineer';
+    const company = student?.targetCompanies?.[0] || 'Top Tech Companies';
+
+    const genAI = getGenAI();
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+
+    const prompt = `You are an expert ATS resume analyzer and career coach. Analyze this resume for a ${role} position targeting ${company}.
+
+RESUME CONTENT:
+${resumeContent}
+
+Provide a detailed analysis in this EXACT JSON format:
+{
+  "atsScore": <number 0-100>,
+  "overallScore": <number 0-100>,
+  "keywordsFound": ["keyword1", "keyword2"],
+  "keywordsMissing": ["keyword3", "keyword4"],
+  "suggestions": [
+    {"type": "critical", "message": "Specific improvement"},
+    {"type": "warning", "message": "Suggestion"},
+    {"type": "info", "message": "Tip"}
+  ],
+  "sectionScores": {
+    "summary": <0-100>,
+    "experience": <0-100>,
+    "skills": <0-100>,
+    "education": <0-100>,
+    "projects": <0-100>
+  },
+  "grammarIssues": ["Issue 1", "Issue 2"],
+  "strengthPoints": ["Strength 1", "Strength 2"],
+  "summary": "One paragraph overall assessment"
+}
+
+Return ONLY valid JSON, no markdown formatting.`;
+
+    const result = await model.generateContent(prompt);
+    const text = result.response.text();
+
+    // Extract JSON from response
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new Error('Failed to parse AI analysis response');
+    }
+
+    const analysis = JSON.parse(jsonMatch[0]);
+    res.json({ success: true, analysis });
+  } catch (err) {
+    console.error('Resume Analysis Error:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
