@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
+import { useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
+import { getMe } from './store/authSlice'
 
 // Auth pages
 import LandingPage from './pages/auth/LandingPage'
@@ -47,13 +49,27 @@ import RecruiterLayout from './layouts/RecruiterLayout'
 import RecruiterDashboard from './pages/recruiter/RecruiterDashboard'
 
 const ProtectedRoute = ({ children, roles }) => {
-  const { user, token } = useSelector(s => s.auth)
+  const { user, token, loading } = useSelector(s => s.auth)
   if (!token) return <Navigate to="/login" replace />
-  if (roles && user && !roles.includes(user.role)) return <Navigate to="/" replace />
+  // While user session is being restored after a page refresh, show nothing
+  if (!user && loading) return null
+  // If loading is done and still no user, token is invalid — redirect to login
+  if (!user && !loading) return <Navigate to="/login" replace />
+  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />
   return children
 }
 
 export default function App() {
+  const dispatch = useDispatch()
+  const token = useSelector(s => s.auth.token)
+
+  useEffect(() => {
+    // Restore user from token on every app load / refresh
+    if (token) {
+      dispatch(getMe())
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <BrowserRouter>
       <Toaster position="top-right" toastOptions={{ style: { background: '#1c2030', color: '#f1f5f9', border: '1px solid rgba(255,255,255,0.07)' } }} />

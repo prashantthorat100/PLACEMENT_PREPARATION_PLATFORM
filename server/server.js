@@ -27,6 +27,7 @@ if (process.env.NODE_ENV === 'development') app.use(morgan('dev'));
 app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/student', require('./routes/student.routes'));
 app.use('/api/coding', require('./routes/coding.routes'));
+app.use('/api/dsa', require('./routes/dsa.routes'));
 app.use('/api/companies', require('./routes/company.routes'));
 app.use('/api/resume', require('./routes/resume.routes'));
 app.use('/api/admin', require('./routes/admin.routes'));

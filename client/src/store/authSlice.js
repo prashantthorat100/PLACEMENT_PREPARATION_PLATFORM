@@ -39,9 +39,10 @@ export const getMe = createAsyncThunk('auth/getMe', async (_, { rejectWithValue 
   }
 })
 
+const savedToken = localStorage.getItem('token')
 const authSlice = createSlice({
   name: 'auth',
-  initialState: { user: null, token: localStorage.getItem('token'), loading: false, error: null, pendingUserId: null },
+  initialState: { user: null, token: savedToken, loading: !!savedToken, error: null, pendingUserId: null },
   reducers: {
     logout(state) {
       state.user = null; state.token = null
@@ -57,7 +58,9 @@ const authSlice = createSlice({
     b.addCase(register.fulfilled, (s, a) => { s.loading = false; s.pendingUserId = a.payload.userId })
     b.addCase(register.rejected, (s, a) => { s.loading = false; s.error = a.payload })
     b.addCase(verifyOTP.fulfilled, (s, a) => { s.user = a.payload.user; s.token = a.payload.token; s.pendingUserId = null })
-    b.addCase(getMe.fulfilled, (s, a) => { s.user = a.payload.user })
+    b.addCase(getMe.pending, (s) => { s.loading = true })
+    b.addCase(getMe.fulfilled, (s, a) => { s.loading = false; s.user = a.payload.user })
+    b.addCase(getMe.rejected, (s) => { s.loading = false; s.user = null; s.token = null; localStorage.removeItem('token') })
   }
 })
 
