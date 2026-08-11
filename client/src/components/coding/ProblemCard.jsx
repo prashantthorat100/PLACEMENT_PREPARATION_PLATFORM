@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import {
   ExternalLink, Bookmark, BookmarkCheck, RotateCcw,
-  FileText, Youtube, Lightbulb, Star, CheckCircle2, Circle,
+  FileText, Play, Lightbulb, Star, CheckCircle2, Circle,
   Clock, BarChart2, ChevronDown, ChevronUp, StickyNote
 } from 'lucide-react'
 import { toggleSolved, toggleBookmark, toggleRevision, optimisticToggleSolved, optimisticToggleBookmark, fetchDSADashboard, fetchDSATopics } from '../../store/codingSlice'
@@ -132,7 +132,7 @@ export default function ProblemCard({ problem, onNote, onHint, compact = false }
             title="Watch Video Solution"
             onClick={e => e.stopPropagation()}
           >
-            <Youtube size={13} />
+            <Play size={13} />
           </a>
         )}
 
