@@ -15,15 +15,15 @@ export default function OTPPage() {
     state?.devOtp ? state.devOtp.split('') : ['', '', '', '', '', '']
   )
   const [loading, setLoading] = useState(false)
-  const refs = Array.from({ length: 6 }, () => useRef())
+  const refs = useRef([])
 
   const handleChange = (i, val) => {
     if (!/^\d?$/.test(val)) return
     const next = [...otp]; next[i] = val; setOtp(next)
-    if (val && i < 5) refs[i + 1].current.focus()
+    if (val && i < 5) refs.current[i + 1]?.focus()
   }
   const handleKeyDown = (i, e) => {
-    if (e.key === 'Backspace' && !otp[i] && i > 0) refs[i - 1].current.focus()
+    if (e.key === 'Backspace' && !otp[i] && i > 0) refs.current[i - 1]?.focus()
   }
 
   const handleSubmit = async (e) => {
@@ -67,7 +67,7 @@ export default function OTPPage() {
         <form onSubmit={handleSubmit}>
           <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', margin: '1.5rem 0' }}>
             {otp.map((d, i) => (
-              <input key={i} ref={refs[i]} id={`otp-${i}`} type="text" inputMode="numeric"
+              <input key={i} ref={el => { refs.current[i] = el }} id={`otp-${i}`} type="text" inputMode="numeric"
                 maxLength={1} value={d}
                 onChange={e => handleChange(i, e.target.value)}
                 onKeyDown={e => handleKeyDown(i, e)}
