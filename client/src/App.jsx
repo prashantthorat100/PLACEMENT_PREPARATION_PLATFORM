@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
-import { getMe } from './store/authSlice'
+import { getMe, logout } from './store/authSlice'
+import { setUnauthorizedHandler } from './services/api'
 
 // Auth pages
 import LandingPage from './pages/auth/LandingPage'
@@ -49,14 +50,52 @@ import RecruiterLayout from './layouts/RecruiterLayout'
 import RecruiterDashboard from './pages/recruiter/RecruiterDashboard'
 
 const ProtectedRoute = ({ children, roles }) => {
-  const { user, token, loading } = useSelector(s => s.auth)
+  const { user, token, loading, sessionError } = useSelector(s => s.auth)
   if (!token) return <Navigate to="/login" replace />
   // While user session is being restored after a page refresh, show nothing
   if (!user && loading) return null
+  if (!user && sessionError) return <SessionRestoreError />
   // If loading is done and still no user, token is invalid — redirect to login
   if (!user && !loading) return <Navigate to="/login" replace />
   if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />
   return children
+}
+
+const SessionRestoreError = () => {
+  const dispatch = useDispatch()
+
+  return (
+    <div className="auth-card animate-fade-in">
+      <h1 className="auth-title">Session temporarily unavailable</h1>
+      <p className="auth-subtitle">Your login is still saved. Try restoring your session again.</p>
+      <button type="button" className="btn btn-primary auth-btn" onClick={() => dispatch(getMe())}>
+        Try again
+      </button>
+    </div>
+  )
+}
+
+const GuestRoute = ({ children }) => {
+  const { user, token, loading, sessionError } = useSelector(s => s.auth)
+
+  if (token && loading && !user) return null
+  if (user) return <Navigate to={`/${user.role}/dashboard`} replace />
+  if (token && sessionError) return <SessionRestoreError />
+  return children
+}
+
+const AuthInterceptorBridge = () => {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  useEffect(() => (
+    setUnauthorizedHandler(() => {
+      dispatch(logout())
+      navigate('/login', { replace: true })
+    })
+  ), [dispatch, navigate])
+
+  return null
 }
 
 export default function App() {
@@ -72,15 +111,16 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <AuthInterceptorBridge />
       <Toaster position="top-right" toastOptions={{ style: { background: '#1c2030', color: '#f1f5f9', border: '1px solid rgba(255,255,255,0.07)' } }} />
       <Routes>
         {/* Public */}
         <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/verify-otp" element={<OTPPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+        <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
+        <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
+        <Route path="/verify-otp" element={<GuestRoute><OTPPage /></GuestRoute>} />
+        <Route path="/forgot-password" element={<GuestRoute><ForgotPasswordPage /></GuestRoute>} />
+        <Route path="/reset-password/:token" element={<GuestRoute><ResetPasswordPage /></GuestRoute>} />
 
         {/* Student */}
         <Route path="/student" element={<ProtectedRoute roles={['student']}><StudentLayout /></ProtectedRoute>}>

@@ -33,7 +33,7 @@ export default function OTPPage() {
     setLoading(false)
     if (verifyOTP.fulfilled.match(result)) {
       toast.success('Email verified! Welcome to PlaceMax.')
-      navigate(`/${result.payload.user.role}/dashboard`)
+      navigate(`/${result.payload.user.role}/dashboard`, { replace: true })
     } else {
       toast.error('Invalid or expired OTP')
     }

@@ -592,7 +592,7 @@ export default function ProfilePage() {
             <button 
               type="submit" 
               className="btn btn-primary" 
-              disabled={isSubmittingTodo || isSaving}
+              disabled={isSaving}
             >
               <Save size={16} /> {isSaving ? 'Saving Changes...' : 'Save Profile Details'}
             </button>
