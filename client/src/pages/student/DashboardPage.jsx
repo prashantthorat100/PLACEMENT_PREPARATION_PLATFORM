@@ -145,21 +145,21 @@ export default function DashboardPage() {
       icon: Code2, 
       label: 'Problems Solved', 
       value: stats?.codingSolved || 0, 
-      color: 'var(--accent)',
+      color: 'var(--danger)',
       sub: 'DSA problems complete' 
     },
     { 
       icon: BookOpen, 
       label: 'CGPA Score', 
       value: stats?.cgpa ? stats.cgpa.toFixed(2) : '0.00', 
-      color: 'var(--secondary)',
+      color: 'var(--teal-sky)',
       sub: `Profile CGPA` 
     },
     { 
       icon: Zap, 
       label: 'Preparation XP', 
       value: stats?.xp || 0, 
-      color: 'var(--primary-light)',
+      color: 'var(--mint)',
       sub: `Level ${stats?.level || 1}` 
     },
   ];
@@ -188,7 +188,7 @@ export default function DashboardPage() {
       <div className="top-cards">
         {topCards.map(({ icon: Icon, label, value, color, sub }) => (
           <div className="top-card" key={label}>
-            <div className="top-card-icon" style={{ background: `${color}22` }}>
+            <div className="top-card-icon" style={{ background: `color-mix(in srgb, ${color} 14%, transparent)` }}>
               <Icon size={20} style={{ color }} />
             </div>
             <div className="top-card-info">
