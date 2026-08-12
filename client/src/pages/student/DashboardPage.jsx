@@ -110,56 +110,56 @@ export default function DashboardPage() {
       icon: Target, 
       label: 'Placement Readiness', 
       value: stats?.placementReadiness ? `${stats.placementReadiness}%` : '0%', 
-      color: '#6366f1', 
+      color: 'var(--primary)',
       sub: stats?.placementReadiness ? 'Ready for companies' : 'Setup target companies' 
     },
     { 
       icon: FileText, 
       label: 'Resume Score', 
       value: stats?.resumeScore ? `${stats.resumeScore}/100` : 'Not Generated Yet', 
-      color: '#8b5cf6', 
+      color: 'var(--secondary)',
       sub: stats?.resumeScore ? 'ATS Verified' : 'Upload your first resume' 
     },
     { 
       icon: Flame, 
       label: 'Day Streak', 
       value: stats?.streak ? `${stats.streak} Days` : '0 Days', 
-      color: '#f59e0b', 
+      color: 'var(--warning)',
       sub: stats?.streak > 0 ? 'Consistency is key!' : 'Log in tomorrow to start' 
     },
     { 
       icon: Building2, 
       label: 'Applications', 
       value: stats?.companiesApplied || 0, 
-      color: '#06b6d4', 
+      color: 'var(--accent)',
       sub: `${stats?.companiesApplied || 0} active roles` 
     },
     { 
       icon: Video, 
       label: 'Mock Interviews', 
       value: stats?.mockInterviewsDone || 0, 
-      color: '#10b981', 
+      color: 'var(--success)',
       sub: 'Practice makes perfect' 
     },
     { 
       icon: Code2, 
       label: 'Problems Solved', 
       value: stats?.codingSolved || 0, 
-      color: '#f43f5e', 
+      color: 'var(--accent)',
       sub: 'DSA problems complete' 
     },
     { 
       icon: BookOpen, 
       label: 'CGPA Score', 
       value: stats?.cgpa ? stats.cgpa.toFixed(2) : '0.00', 
-      color: '#ec4899', 
+      color: 'var(--secondary)',
       sub: `Profile CGPA` 
     },
     { 
       icon: Zap, 
       label: 'Preparation XP', 
       value: stats?.xp || 0, 
-      color: '#a78bfa', 
+      color: 'var(--primary-light)',
       sub: `Level ${stats?.level || 1}` 
     },
   ];
@@ -219,14 +219,14 @@ export default function DashboardPage() {
               <AreaChart data={weeklyProgress}>
                 <defs>
                   <linearGradient id="hoursGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#818cf8" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#818cf8" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--primary-light)" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="var(--primary-light)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="day" tick={{ fill: 'var(--text3)', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis hide />
-                <Tooltip contentStyle={{ background: 'var(--card2)', border: 'none', borderRadius: 8, color: '#f1f5f9', fontSize: 12 }} />
-                <Area type="monotone" dataKey="hours" stroke="#818cf8" fill="url(#hoursGrad)" strokeWidth={2} dot={false} name="Hours" />
+                <Tooltip contentStyle={{ background: 'var(--card2)', border: 'none', borderRadius: 8, color: 'var(--text)', fontSize: 12 }} />
+                <Area type="monotone" dataKey="hours" stroke="var(--primary-light)" fill="url(#hoursGrad)" strokeWidth={2} dot={false} name="Hours" />
               </AreaChart>
             </ResponsiveContainer>
           )}
@@ -247,12 +247,12 @@ export default function DashboardPage() {
           ) : (
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={dsaTopics}>
-                <XAxis dataKey="topic" tick={{ fill: '#64748b', fontSize: 10 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="topic" tick={{ fill: 'var(--text3)', fontSize: 10 }} axisLine={false} tickLine={false} />
                 <YAxis hide />
-                <Tooltip contentStyle={{ background: 'var(--card2)', border: 'none', borderRadius: 8, color: '#f1f5f9', fontSize: 12 }} />
+                <Tooltip contentStyle={{ background: 'var(--card2)', border: 'none', borderRadius: 8, color: 'var(--text)', fontSize: 12 }} />
                 <Bar dataKey="solved" radius={[4, 4, 0, 0]} name="Solved">
                   {dsaTopics.map((_, i) => (
-                    <Cell key={i} fill={['#6366f1','#8b5cf6','#06b6d4','#10b981','#f59e0b','#f43f5e'][i % 6]} />
+                    <Cell key={i} fill={['var(--primary)','var(--secondary)','var(--accent)','var(--success)','var(--warning)','var(--danger)'][i % 6]} />
                   ))}
                 </Bar>
               </BarChart>

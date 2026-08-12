@@ -18,12 +18,12 @@
 }
 
 .college-search-trigger:hover {
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
 }
 
 .college-search-trigger.active {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
 }
 
 .selected-value {
@@ -143,7 +143,7 @@
 }
 
 .college-option-item.selected {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(var(--primary-rgb), 0.1);
 }
 
 .option-label {

@@ -9,12 +9,12 @@ import api from '../../services/api';
 import './ApplicationTrackerPage.css';
 
 const STATUS_PIPELINE = [
-  { key: 'Interested', label: 'Interested', color: '#64748b', icon: '📌' },
-  { key: 'Applied', label: 'Applied', color: '#6366f1', icon: '📤' },
-  { key: 'OA', label: 'Online Assessment', color: '#f59e0b', icon: '💻' },
-  { key: 'Interview', label: 'Interview', color: '#06b6d4', icon: '🎙️' },
-  { key: 'Offer', label: 'Offer', color: '#10b981', icon: '🎉' },
-  { key: 'Rejected', label: 'Rejected', color: '#ef4444', icon: '❌' },
+  { key: 'Interested', label: 'Interested', color: 'var(--text3)', icon: '📌' },
+  { key: 'Applied', label: 'Applied', color: 'var(--primary)', icon: '📤' },
+  { key: 'OA', label: 'Online Assessment', color: 'var(--warning)', icon: '💻' },
+  { key: 'Interview', label: 'Interview', color: 'var(--accent)', icon: '🎙️' },
+  { key: 'Offer', label: 'Offer', color: 'var(--success)', icon: '🎉' },
+  { key: 'Rejected', label: 'Rejected', color: 'var(--danger)', icon: '❌' },
 ];
 
 const EMPTY_FORM = {

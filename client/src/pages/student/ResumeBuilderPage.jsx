@@ -628,11 +628,11 @@ export default function ResumeBuilderPage() {
                     <>
                       <div className="ai-score-row">
                         <div className="ai-score-item">
-                          <span style={{ color: aiAnalysis.atsScore >= 70 ? '#10b981' : '#f59e0b' }}>{aiAnalysis.atsScore}</span>
+                          <span style={{ color: aiAnalysis.atsScore >= 70 ? 'var(--success)' : 'var(--warning)' }}>{aiAnalysis.atsScore}</span>
                           <label>ATS Score</label>
                         </div>
                         <div className="ai-score-item">
-                          <span style={{ color: aiAnalysis.overallScore >= 70 ? '#10b981' : '#f59e0b' }}>{aiAnalysis.overallScore}</span>
+                          <span style={{ color: aiAnalysis.overallScore >= 70 ? 'var(--success)' : 'var(--warning)' }}>{aiAnalysis.overallScore}</span>
                           <label>Overall</label>
                         </div>
                       </div>

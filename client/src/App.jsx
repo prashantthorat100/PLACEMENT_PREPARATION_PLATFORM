@@ -112,7 +112,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthInterceptorBridge />
-      <Toaster position="top-right" toastOptions={{ style: { background: '#1c2030', color: '#f1f5f9', border: '1px solid rgba(255,255,255,0.07)' } }} />
+      <Toaster position="top-right" toastOptions={{ style: { background: 'var(--card)', color: 'var(--text)', border: '1px solid rgba(255,255,255,0.07)' } }} />
       <Routes>
         {/* Public */}
         <Route path="/" element={<LandingPage />} />

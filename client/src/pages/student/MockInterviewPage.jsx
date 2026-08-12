@@ -249,7 +249,7 @@ export default function MockInterviewPage() {
   if (phase === 'results') {
     const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) || 0;
     const readiness = avg >= 8 ? 'Excellent' : avg >= 6 ? 'Good' : avg >= 4 ? 'Needs Practice' : 'Needs More Work';
-    const readinessColor = avg >= 8 ? '#10b981' : avg >= 6 ? '#06b6d4' : avg >= 4 ? '#f59e0b' : '#ef4444';
+    const readinessColor = avg >= 8 ? 'var(--success)' : avg >= 6 ? 'var(--accent)' : avg >= 4 ? 'var(--warning)' : 'var(--danger)';
 
     return (
       <div className="mock-page animate-fade-in">
@@ -273,7 +273,7 @@ export default function MockInterviewPage() {
               <div key={i} className="score-bar-row">
                 <span>Question {i + 1}</span>
                 <div className="score-bar-track">
-                  <div className="score-bar-fill" style={{ width: `${s * 10}%`, background: s >= 7 ? '#10b981' : s >= 5 ? '#f59e0b' : '#ef4444' }} />
+                  <div className="score-bar-fill" style={{ width: `${s * 10}%`, background: s >= 7 ? 'var(--success)' : s >= 5 ? 'var(--warning)' : 'var(--danger)' }} />
                 </div>
                 <span className="score-val">{s}/10</span>
               </div>
