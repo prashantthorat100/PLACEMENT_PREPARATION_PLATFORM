@@ -20,7 +20,7 @@ export default function ResetPasswordPage() {
     try {
       await api.put(`/auth/reset-password/${token}`, { password })
       toast.success('Password reset! Please login.')
-      navigate('/login')
+      navigate('/login', { replace: true })
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed')
     } finally { setLoading(false) }

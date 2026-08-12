@@ -9,10 +9,10 @@ function toDateStr(d) { return d.toISOString().slice(0, 10) }
 
 function getColor(count) {
   if (!count || count === 0) return 'var(--bg3)'
-  if (count === 1)  return '#164e63'
-  if (count <= 3)   return '#155e75'
-  if (count <= 5)   return '#0891b2'
-  return '#06b6d4'
+  if (count === 1)  return 'var(--primary-dark)'
+  if (count <= 3)   return 'color-mix(in srgb, var(--primary) 72%, var(--bg3))'
+  if (count <= 5)   return 'var(--secondary)'
+  return 'var(--accent)'
 }
 
 export default function CodingHeatmap() {

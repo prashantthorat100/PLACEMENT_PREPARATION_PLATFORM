@@ -22,7 +22,7 @@ export default function LoginPage() {
     if (login.fulfilled.match(result)) {
       const role = result.payload.user.role
       toast.success(`Welcome back!`)
-      navigate(`/${role}/dashboard`)
+      navigate(`/${role}/dashboard`, { replace: true })
     } else {
       toast.error(result.payload || 'Login failed')
     }

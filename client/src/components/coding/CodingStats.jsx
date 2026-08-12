@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 import { Flame, Trophy, Calendar, Target, TrendingUp, BookOpen, Bookmark, RotateCcw } from 'lucide-react'
 
-const Ring = ({ pct, size = 80, stroke = 8, color = '#6366f1' }) => {
+const Ring = ({ pct, size = 80, stroke = 8, color = 'var(--primary)' }) => {
   const r  = (size - stroke) / 2
   const c  = 2 * Math.PI * r
   const off = c - (pct / 100) * c
@@ -20,9 +20,9 @@ const Ring = ({ pct, size = 80, stroke = 8, color = '#6366f1' }) => {
   )
 }
 
-const StatCard = ({ icon: Icon, label, value, sub, color = '#6366f1', pct }) => (
+const StatCard = ({ icon: Icon, label, value, sub, color = 'var(--primary)', pct }) => (
   <div className="stat-card">
-    <div className="stat-icon" style={{ background: `${color}20`, color }}>
+    <div className="stat-icon" style={{ background: `color-mix(in srgb, ${color} 12%, transparent)`, color }}>
       <Icon size={18} />
     </div>
     <div className="stat-body">
@@ -96,42 +96,42 @@ export default function CodingStats() {
           label="Current Streak"
           value={`${streak?.current || 0} days`}
           sub={`Longest: ${streak?.longest || 0} days`}
-          color="#f59e0b"
+          color="var(--warning)"
         />
         <StatCard
           icon={Calendar}
           label="Active Days"
           value={streak?.totalActiveDays || 0}
           sub={`Today: ${streak?.solvedToday || 0} solved`}
-          color="#06b6d4"
+          color="var(--accent)"
         />
         <StatCard
           icon={TrendingUp}
           label="This Week"
           value={stats.thisWeek || 0}
           sub={`This Month: ${stats.thisMonth || 0}`}
-          color="#10b981"
+          color="var(--success)"
         />
         <StatCard
           icon={Target}
           label="Remaining"
           value={stats.remaining || 0}
           sub="problems left"
-          color="#8b5cf6"
+          color="var(--secondary)"
         />
         <StatCard
           icon={Bookmark}
           label="Bookmarked"
           value={stats.bookmarks || 0}
           sub="saved for later"
-          color="#6366f1"
+          color="var(--primary)"
         />
         <StatCard
           icon={RotateCcw}
           label="Revision"
           value={stats.revisions || 0}
           sub="pending review"
-          color="#ef4444"
+          color="var(--danger)"
         />
         {strongest && (
           <StatCard
@@ -139,7 +139,7 @@ export default function CodingStats() {
             label="Strongest Topic"
             value={strongest.name}
             sub={`${strongest.solved}/${strongest.total} solved`}
-            color="#10b981"
+            color="var(--success)"
           />
         )}
         {weakest && (

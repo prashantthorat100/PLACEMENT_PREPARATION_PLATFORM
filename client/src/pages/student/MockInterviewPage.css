@@ -9,9 +9,9 @@
 .mock-ai-badge {
   display: inline-flex; align-items: center; gap: 0.4rem;
   font-size: 0.75rem; font-weight: 600;
-  background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2));
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.2), rgba(var(--secondary-rgb), 0.2));
   color: var(--primary-light); padding: 0.35rem 0.85rem;
-  border-radius: 20px; border: 1px solid rgba(99,102,241,0.3);
+  border-radius: 20px; border: 1px solid rgba(var(--primary-rgb), 0.3);
   margin-bottom: 1rem;
 }
 .mock-setup-header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.75rem; }
@@ -65,7 +65,7 @@
   border-radius: var(--radius-sm); font-size: 0.78rem; color: var(--text3);
   cursor: pointer; transition: all 0.15s;
 }
-.end-interview-btn:hover { border-color: #ef4444; color: #ef4444; }
+.end-interview-btn:hover { border-color: var(--danger); color: var(--danger); }
 
 /* Interview Layout */
 .mock-interview-layout {
@@ -84,7 +84,7 @@
 }
 .q-badge {
   font-size: 0.72rem; font-weight: 800;
-  background: rgba(99,102,241,0.2); color: var(--primary-light);
+  background: rgba(var(--primary-rgb), 0.2); color: var(--primary-light);
   padding: 0.2rem 0.5rem; border-radius: 4px;
 }
 .question-panel-header h3, .feedback-panel-header h3 { font-size: 0.95rem; font-weight: 700; }

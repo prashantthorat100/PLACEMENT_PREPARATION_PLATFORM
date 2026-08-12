@@ -1,9 +1,18 @@
 import axios from 'axios'
 
+let unauthorizedHandler = null
+
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
   timeout: 15000,
 })
+
+export const setUnauthorizedHandler = (handler) => {
+  unauthorizedHandler = handler
+  return () => {
+    if (unauthorizedHandler === handler) unauthorizedHandler = null
+  }
+}
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
@@ -15,8 +24,8 @@ api.interceptors.response.use(
   (res) => res,
   (err) => {
     if (err.response?.status === 401) {
-      localStorage.removeItem('token')
-      window.location.href = '/login'
+      if (unauthorizedHandler) unauthorizedHandler()
+      else localStorage.removeItem('token')
     }
     return Promise.reject(err)
   }

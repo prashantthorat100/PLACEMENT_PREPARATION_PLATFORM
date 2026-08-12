@@ -1,6 +1,6 @@
 .onboarding-card {
-  background: linear-gradient(135deg, var(--card), rgba(99, 102, 241, 0.05));
-  border: 1px solid rgba(99, 102, 241, 0.15);
+  background: linear-gradient(135deg, var(--card), rgba(var(--primary-rgb), 0.05));
+  border: 1px solid rgba(var(--primary-rgb), 0.15);
   margin-bottom: 2rem;
   padding: 2rem;
   position: relative;
@@ -14,7 +14,7 @@
   right: -50px;
   width: 150px;
   height: 150px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--secondary-rgb), 0.15) 0%, transparent 70%);
   z-index: 0;
   pointer-events: none;
 }
@@ -49,7 +49,7 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.75rem;
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(var(--primary-rgb), 0.15);
   color: var(--primary-light);
   border-radius: 999px;
   font-size: 0.75rem;

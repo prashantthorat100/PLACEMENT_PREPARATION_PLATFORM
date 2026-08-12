@@ -25,7 +25,7 @@
   font-size: 0.8rem; color: var(--text2); cursor: pointer; transition: all 0.15s;
 }
 .type-filter-btn.active, .type-filter-btn:hover {
-  background: rgba(99,102,241,0.12); border-color: var(--primary); color: var(--text);
+  background: rgba(var(--primary-rgb), 0.12); border-color: var(--primary); color: var(--text);
 }
 
 .companies-grid {
@@ -40,7 +40,7 @@
 }
 .company-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(99,102,241,0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
   box-shadow: 0 8px 32px rgba(0,0,0,0.2);
 }
 
@@ -60,11 +60,11 @@
   font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem;
   border-radius: 4px; display: inline-block; margin-top: 0.2rem;
 }
-.type-product { background: rgba(99,102,241,0.15); color: #818cf8; }
-.type-service { background: rgba(6,182,212,0.15); color: #22d3ee; }
+.type-product { background: rgba(var(--primary-rgb), 0.15); color: var(--primary-light); }
+.type-service { background: rgba(var(--accent-rgb), 0.15); color: #22d3ee; }
 .type-startup { background: rgba(16,185,129,0.15); color: #34d399; }
 .type-mnc { background: rgba(245,158,11,0.15); color: #fbbf24; }
-.type-psu { background: rgba(139,92,246,0.15); color: #a78bfa; }
+.type-psu { background: rgba(var(--secondary-rgb), 0.15); color: var(--primary-light); }
 
 .company-badge {
   font-size: 0.7rem; background: var(--bg3); padding: 0.2rem 0.5rem;

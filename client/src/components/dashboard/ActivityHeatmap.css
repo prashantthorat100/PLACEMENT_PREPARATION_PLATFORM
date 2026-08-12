@@ -98,12 +98,12 @@
   z-index: 10;
 }
 
-/* Intensities matching GitHub dark mode colors */
+/* Intensities follow the teal/cyan brand ramp. */
 .intensity-0 { background-color: var(--bg3); }
-.intensity-1 { background-color: #0e4429; }
-.intensity-2 { background-color: #006d32; }
-.intensity-3 { background-color: #26a641; }
-.intensity-4 { background-color: #39d353; }
+.intensity-1 { background-color: var(--primary-dark); }
+.intensity-2 { background-color: color-mix(in srgb, var(--primary) 72%, var(--bg3)); }
+.intensity-3 { background-color: var(--secondary); }
+.intensity-4 { background-color: var(--accent); }
 
 /* Cell Tooltip implementation */
 .cell-tooltip {

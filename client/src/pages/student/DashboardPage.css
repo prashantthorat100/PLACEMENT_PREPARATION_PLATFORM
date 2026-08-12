@@ -29,7 +29,7 @@
   display: flex; align-items: flex-start; gap: 0.85rem;
   transition: all 0.2s;
 }
-.top-card:hover { transform: translateY(-2px); border-color: rgba(99,102,241,0.2); box-shadow: var(--glow); }
+.top-card:hover { transform: translateY(-2px); border-color: rgba(var(--primary-rgb), 0.2); box-shadow: var(--glow); }
 .top-card-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .top-card-label { font-size: 0.72rem; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; }
 .top-card-value { font-size: 1.2rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text); margin: 0.15rem 0; }
@@ -110,7 +110,7 @@
   cursor: pointer;
   transition: all 0.15s; 
 }
-.task-item:hover { background: rgba(255,255,255,0.03); border-color: rgba(99,102,241,0.15); }
+.task-item:hover { background: rgba(255,255,255,0.03); border-color: rgba(var(--primary-rgb), 0.15); }
 .task-checkbox-wrapper {
   display: flex;
   align-items: center;
@@ -201,11 +201,11 @@
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
-.status-interested { background: rgba(99, 102, 241, 0.15); color: var(--primary-light); }
-.status-applied { background: rgba(6, 182, 212, 0.15); color: var(--accent); }
+.status-interested { background: rgba(var(--primary-rgb), 0.15); color: var(--primary-light); }
+.status-applied { background: rgba(var(--accent-rgb), 0.15); color: var(--accent); }
 .status-oa-scheduled { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
 .status-oa-cleared { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-.status-interview-1, .status-interview-2, .status-hr-round { background: rgba(139, 92, 246, 0.15); color: var(--secondary); }
+.status-interview-1, .status-interview-2, .status-hr-round { background: rgba(var(--secondary-rgb), 0.15); color: var(--secondary); }
 .status-offer-received { background: rgba(16, 185, 129, 0.25); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
 .status-rejected { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 

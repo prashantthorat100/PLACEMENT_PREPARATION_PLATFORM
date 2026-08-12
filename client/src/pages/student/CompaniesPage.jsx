@@ -29,8 +29,8 @@ const CURATED_COMPANIES = [
 
 const TYPE_FILTERS = ['All', 'Product', 'Service', 'Startup', 'MNC'];
 const DIFFICULTY_COLOR = {
-  'Very Hard': '#ef4444', 'Hard': '#f97316', 'Medium-Hard': '#f59e0b',
-  'Medium': '#06b6d4', 'Easy-Medium': '#10b981', 'Easy': '#64748b'
+  'Very Hard': 'var(--danger)', 'Hard': '#f97316', 'Medium-Hard': 'var(--warning)',
+  'Medium': 'var(--accent)', 'Easy-Medium': 'var(--success)', 'Easy': 'var(--text3)'
 };
 
 export default function CompaniesPage() {
@@ -90,7 +90,7 @@ export default function CompaniesPage() {
           <div className="co-stat"><span>{stats.total}</span><label>Companies</label></div>
           <div className="co-stat"><span>{stats.product}</span><label>Product</label></div>
           <div className="co-stat"><span>{stats.service}</span><label>Service</label></div>
-          <div className="co-stat"><span style={{ color: '#10b981' }}>{stats.active}</span><label>Active</label></div>
+          <div className="co-stat"><span style={{ color: 'var(--success)' }}>{stats.active}</span><label>Active</label></div>
         </div>
       </div>
 
