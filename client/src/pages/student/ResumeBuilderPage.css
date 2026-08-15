@@ -536,7 +536,7 @@
 }
 
 .guide-video-card:hover .play-badge {
-  background: #6366f1;
+  background: #06b6d4;
 }
 
 .video-card-body {
@@ -625,18 +625,18 @@
 
 /* AI Deep Analysis Panel */
 .ai-deep-btn {
-  border-color: rgba(139,92,246,0.3) !important;
-  color: #a78bfa !important;
+  border-color: rgba(20,184,166,0.3) !important;
+  color: #5eead4 !important;
 }
 .ai-deep-btn:hover {
-  background: rgba(139,92,246,0.1) !important;
-  border-color: #a78bfa !important;
+  background: rgba(20,184,166,0.1) !important;
+  border-color: #5eead4 !important;
 }
 
 .ai-analysis-panel {
   margin-top: 0.75rem;
-  background: rgba(99,102,241,0.05);
-  border: 1px solid rgba(99,102,241,0.2);
+  background: rgba(6,182,212,0.05);
+  border: 1px solid rgba(6,182,212,0.2);
   border-radius: var(--radius-sm);
   padding: 0.85rem;
   animation: fadeIn 0.2s ease;

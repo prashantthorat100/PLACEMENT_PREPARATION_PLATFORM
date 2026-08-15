@@ -21,6 +21,7 @@ import ProblemCard    from '../../components/coding/ProblemCard'
 import FilterBar      from '../../components/coding/FilterBar'
 import NoteModal      from '../../components/coding/NoteModal'
 import HintModal      from '../../components/coding/HintModal'
+import { getDSADisplayTopic, getDSATopicOrder } from '../../constants/dsaTopics'
 
 import './CodingPage.css'
 
@@ -131,15 +132,21 @@ export default function CodingPage() {
   const problemsByTopic = useMemo(() => {
     const map = {}
     problems.forEach(p => {
-      if (!map[p.topic]) map[p.topic] = []
-      map[p.topic].push(p)
+      const displayTopic = getDSADisplayTopic(p)
+      if (!map[displayTopic]) map[displayTopic] = []
+      map[displayTopic].push(p)
     })
     return map
   }, [problems])
 
   /* Merge topics with per-topic problem list */
   const topicsWithProblems = useMemo(() =>
-    topics.map(t => ({ ...t, problems: problemsByTopic[t.name] || [] })),
+    [...topics]
+      .sort((a, b) => getDSATopicOrder(a.name) - getDSATopicOrder(b.name) || a.name.localeCompare(b.name))
+      .map(t => ({
+        ...t,
+        problems: [...(problemsByTopic[t.name] || [])].sort((a, b) => a.number - b.number),
+      })),
   [topics, problemsByTopic])
 
   const allExpanded = topics.length > 0 && topics.every(t => expandedTopics[t.name])

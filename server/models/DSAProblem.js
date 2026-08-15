@@ -33,7 +33,6 @@ const dsaProblemSchema = new mongoose.Schema({
 dsaProblemSchema.index({ topic: 1 });
 dsaProblemSchema.index({ difficulty: 1 });
 dsaProblemSchema.index({ companies: 1 });
-dsaProblemSchema.index({ number: 1 });
 dsaProblemSchema.index({ title: 'text' });
 
 module.exports = mongoose.model('DSAProblem', dsaProblemSchema);

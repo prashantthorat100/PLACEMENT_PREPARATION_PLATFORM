@@ -57,7 +57,7 @@
   padding: 0.2rem 0.4rem; border-radius: 4px;
   transition: background 0.15s;
 }
-.notif-mark-all:hover { background: rgba(99,102,241,0.12); }
+.notif-mark-all:hover { background: rgba(6,182,212,0.12); }
 
 .notif-list { max-height: 340px; overflow-y: auto; }
 
@@ -76,7 +76,7 @@
   position: relative;
 }
 .notif-item:hover { background: rgba(255,255,255,0.03); }
-.notif-item.unread { background: rgba(99,102,241,0.06); }
+.notif-item.unread { background: rgba(6,182,212,0.06); }
 
 .notif-item-icon {
   width: 30px; height: 30px; border-radius: 50%;

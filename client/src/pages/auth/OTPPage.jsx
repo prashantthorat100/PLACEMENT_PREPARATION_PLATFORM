@@ -54,7 +54,7 @@ export default function OTPPage() {
           <div className="logo-icon"><Zap size={18} /></div>
           <span>PlaceMax</span>
         </div>
-        <div style={{ width: 56, height: 56, background: 'rgba(99,102,241,0.15)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
+        <div style={{ width: 56, height: 56, background: 'rgba(6,182,212,0.15)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
           <Mail size={24} color="var(--primary-light)" />
         </div>
         <h1 className="auth-title">Verify Email</h1>

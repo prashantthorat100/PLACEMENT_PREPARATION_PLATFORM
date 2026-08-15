@@ -3,7 +3,7 @@ const router = express.Router();
 const { protect, authorize } = require('../middleware/auth.middleware');
 const {
   getDashboard, getProfile, updateProfile,
-  getApplications, createApplication, updateApplication,
+  getApplications, createApplication, updateApplication, deleteApplication,
   addActivity,
   getLeaderboard,
   getNotifications, markNotificationRead, markAllNotificationsRead
@@ -18,6 +18,7 @@ router.put('/profile', updateProfile);
 router.get('/applications', getApplications);
 router.post('/applications', createApplication);
 router.put('/applications/:id', updateApplication);
+router.delete('/applications/:id', deleteApplication);
 router.post('/activity', addActivity);
 
 // Leaderboard

@@ -2,6 +2,51 @@ const DSAProblem  = require('../models/DSAProblem');
 const DSAProgress = require('../models/DSAProgress');
 const DSAStreak   = require('../models/DSAStreak');
 
+const TOPIC_ORDER = [
+  'Arrays',
+  'Sorting',
+  '2D Arrays',
+  'Strings',
+  'Two Pointer',
+  'Sliding Window',
+  'Binary Search',
+  'Linked List',
+  'Stack',
+  'Queue & Deque',
+  'Recursion',
+  'Backtracking',
+  'Binary Tree',
+  'BST',
+  'Heap',
+  'HashMap',
+  'Graph',
+  'Greedy',
+  'Dynamic Programming',
+  'Trie',
+  'Bit Manipulation',
+  'Segment Tree',
+  'Disjoint Set Union',
+  'Advanced Graphs',
+];
+
+const getTopicOrder = (topic) => {
+  const idx = TOPIC_ORDER.indexOf(topic);
+  return idx === -1 ? Number.MAX_SAFE_INTEGER : idx;
+};
+
+const displayTopicExpr = {
+  $cond: [
+    { $and: [{ $eq: ['$topic', 'Arrays'] }, { $eq: ['$subtopic', 'Matrix'] }] },
+    '2D Arrays',
+    '$topic',
+  ],
+};
+
+const getDisplayTopic = (problem) => {
+  if (problem?.topic === 'Arrays' && problem?.subtopic === 'Matrix') return '2D Arrays';
+  return problem?.topic;
+};
+
 /* ─────────────────────────────────────────────
    Helpers
 ───────────────────────────────────────────── */
@@ -138,7 +183,6 @@ exports.getTopics = async (req, res) => {
           problemIds: { $push: '$_id' },
         },
       },
-      { $sort: { _id: 1 } },
     ]);
 
     // Get user's solved counts per topic
@@ -170,7 +214,7 @@ exports.getTopics = async (req, res) => {
       solvedMedium: solvedByTopic[t._id]?.medium || 0,
       solvedHard: solvedByTopic[t._id]?.hard || 0,
       completionPct: t.total > 0 ? Math.round(((solvedByTopic[t._id]?.total || 0) / t.total) * 100) : 0,
-    }));
+    })).sort((a, b) => getTopicOrder(a.name) - getTopicOrder(b.name) || a.name.localeCompare(b.name));
 
     res.json({ success: true, topics });
   } catch (err) {

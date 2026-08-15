@@ -21,7 +21,6 @@ export default function DashboardPage() {
     stats, 
     profile, 
     applications, 
-    notifications, 
     heatmapData, 
     weeklyProgress, 
     dsaTopics, 
@@ -110,14 +109,14 @@ export default function DashboardPage() {
       icon: Target, 
       label: 'Placement Readiness', 
       value: stats?.placementReadiness ? `${stats.placementReadiness}%` : '0%', 
-      color: '#6366f1', 
+      color: '#06b6d4', 
       sub: stats?.placementReadiness ? 'Ready for companies' : 'Setup target companies' 
     },
     { 
       icon: FileText, 
       label: 'Resume Score', 
       value: stats?.resumeScore ? `${stats.resumeScore}/100` : 'Not Generated Yet', 
-      color: '#8b5cf6', 
+      color: '#14b8a6', 
       sub: stats?.resumeScore ? 'ATS Verified' : 'Upload your first resume' 
     },
     { 
@@ -159,7 +158,7 @@ export default function DashboardPage() {
       icon: Zap, 
       label: 'Preparation XP', 
       value: stats?.xp || 0, 
-      color: '#a78bfa', 
+      color: '#5eead4', 
       sub: `Level ${stats?.level || 1}` 
     },
   ];
@@ -219,14 +218,14 @@ export default function DashboardPage() {
               <AreaChart data={weeklyProgress}>
                 <defs>
                   <linearGradient id="hoursGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#818cf8" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#818cf8" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#67e8f9" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#67e8f9" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <XAxis dataKey="day" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis hide />
                 <Tooltip contentStyle={{ background: 'var(--card2)', border: 'none', borderRadius: 8, color: '#f1f5f9', fontSize: 12 }} />
-                <Area type="monotone" dataKey="hours" stroke="#818cf8" fill="url(#hoursGrad)" strokeWidth={2} dot={false} name="Hours" />
+                <Area type="monotone" dataKey="hours" stroke="#67e8f9" fill="url(#hoursGrad)" strokeWidth={2} dot={false} name="Hours" />
               </AreaChart>
             </ResponsiveContainer>
           )}
@@ -252,7 +251,7 @@ export default function DashboardPage() {
                 <Tooltip contentStyle={{ background: 'var(--card2)', border: 'none', borderRadius: 8, color: '#f1f5f9', fontSize: 12 }} />
                 <Bar dataKey="solved" radius={[4, 4, 0, 0]} name="Solved">
                   {dsaTopics.map((_, i) => (
-                    <Cell key={i} fill={['#6366f1','#8b5cf6','#06b6d4','#10b981','#f59e0b','#f43f5e'][i % 6]} />
+                    <Cell key={i} fill={['#06b6d4','#14b8a6','#06b6d4','#10b981','#f59e0b','#f43f5e'][i % 6]} />
                   ))}
                 </Bar>
               </BarChart>

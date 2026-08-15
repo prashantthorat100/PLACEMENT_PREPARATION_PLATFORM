@@ -10,8 +10,8 @@
 
 .my-rank-card {
   display: flex; align-items: center; gap: 1rem;
-  background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15));
-  border: 1px solid rgba(99,102,241,0.3); border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(20,184,166,0.15));
+  border: 1px solid rgba(6,182,212,0.3); border-radius: var(--radius);
   padding: 0.85rem 1.25rem;
 }
 .my-rank-icon {
@@ -51,7 +51,7 @@
 .lb-podium {
   display: flex; align-items: flex-end; justify-content: center;
   gap: 0; margin-bottom: 2rem; padding: 2rem 0 0;
-  background: linear-gradient(180deg, rgba(99,102,241,0.04) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(6,182,212,0.04) 0%, transparent 100%);
   border-radius: var(--radius);
 }
 
@@ -114,7 +114,7 @@
 }
 .lb-table-row:hover { background: rgba(255,255,255,0.025); }
 .lb-table-row.current-user {
-  background: rgba(99,102,241,0.08);
+  background: rgba(6,182,212,0.08);
   border-left: 3px solid var(--primary);
 }
 
@@ -131,14 +131,14 @@
 }
 .lb-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .lb-name { font-size: 0.85rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 0.4rem; }
-.you-badge { font-size: 0.65rem; background: rgba(99,102,241,0.2); color: var(--primary-light); padding: 0.1rem 0.4rem; border-radius: 4px; }
+.you-badge { font-size: 0.65rem; background: rgba(6,182,212,0.2); color: var(--primary-light); padding: 0.1rem 0.4rem; border-radius: 4px; }
 .lb-college { font-size: 0.72rem; color: var(--text3); }
 
 .lb-branch { display: flex; gap: 0.3rem; }
 .branch-tag, .year-tag { font-size: 0.68rem; background: var(--bg3); padding: 0.15rem 0.4rem; border-radius: 3px; color: var(--text3); }
 
 .lb-xp { display: flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; font-weight: 700; color: #fbbf24; }
-.lb-level { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: #a78bfa; }
+.lb-level { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: #5eead4; }
 .lb-solved { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: var(--text2); }
 .lb-streak { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: #fb923c; }
 

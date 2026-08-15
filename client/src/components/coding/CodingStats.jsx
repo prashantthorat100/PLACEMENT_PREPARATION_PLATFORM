@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 import { Flame, Trophy, Calendar, Target, TrendingUp, BookOpen, Bookmark, RotateCcw } from 'lucide-react'
 
-const Ring = ({ pct, size = 80, stroke = 8, color = '#6366f1' }) => {
+const Ring = ({ pct, size = 80, stroke = 8, color = '#06b6d4' }) => {
   const r  = (size - stroke) / 2
   const c  = 2 * Math.PI * r
   const off = c - (pct / 100) * c
@@ -20,7 +20,7 @@ const Ring = ({ pct, size = 80, stroke = 8, color = '#6366f1' }) => {
   )
 }
 
-const StatCard = ({ icon: Icon, label, value, sub, color = '#6366f1', pct }) => (
+const StatCard = ({ icon: Icon, label, value, sub, color = '#06b6d4', pct }) => (
   <div className="stat-card">
     <div className="stat-icon" style={{ background: `${color}20`, color }}>
       <Icon size={18} />
@@ -117,14 +117,14 @@ export default function CodingStats() {
           label="Remaining"
           value={stats.remaining || 0}
           sub="problems left"
-          color="#8b5cf6"
+          color="#14b8a6"
         />
         <StatCard
           icon={Bookmark}
           label="Bookmarked"
           value={stats.bookmarks || 0}
           sub="saved for later"
-          color="#6366f1"
+          color="#06b6d4"
         />
         <StatCard
           icon={RotateCcw}

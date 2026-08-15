@@ -48,11 +48,29 @@ import FacultyDashboard from './pages/faculty/FacultyDashboard'
 import RecruiterLayout from './layouts/RecruiterLayout'
 import RecruiterDashboard from './pages/recruiter/RecruiterDashboard'
 
+const LoadingScreen = () => (
+  <div style={{
+    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+    minHeight: '100vh', background: '#0a0b0f', gap: '1rem'
+  }}>
+    <div style={{
+      width: 44, height: 44,
+      border: '3px solid rgba(6,182,212,0.2)',
+      borderTopColor: '#06b6d4',
+      borderRadius: '50%',
+      animation: 'spin 0.8s linear infinite'
+    }} />
+    <span style={{ color: '#64748b', fontSize: '0.85rem', fontFamily: 'Inter, sans-serif' }}>
+      Loading your session...
+    </span>
+  </div>
+)
+
 const ProtectedRoute = ({ children, roles }) => {
   const { user, token, loading } = useSelector(s => s.auth)
   if (!token) return <Navigate to="/login" replace />
-  // While user session is being restored after a page refresh, show nothing
-  if (!user && loading) return null
+  // While user session is being restored after a page refresh, show a spinner (not blank)
+  if (!user && loading) return <LoadingScreen />
   // If loading is done and still no user, token is invalid — redirect to login
   if (!user && !loading) return <Navigate to="/login" replace />
   if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />

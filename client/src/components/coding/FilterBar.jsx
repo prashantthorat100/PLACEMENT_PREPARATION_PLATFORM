@@ -2,15 +2,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Search, X, SortAsc } from 'lucide-react'
 import { setFilter, clearFilters } from '../../store/codingSlice'
-
-/* Must match topic names in server/scripts/seedDSA.js */
-const TOPICS = [
-  'Arrays','Sorting','Strings','Two Pointer','Sliding Window','Binary Search',
-  'Linked List','Stack','Queue & Deque','Recursion','Backtracking',
-  'Binary Tree','BST','Heap','HashMap',
-  'Graph','Greedy','Dynamic Programming','Trie','Bit Manipulation',
-  'Segment Tree','Disjoint Set Union','Advanced Graphs',
-]
+import { DSA_TOPIC_ORDER } from '../../constants/dsaTopics'
 
 const DIFFICULTIES = ['Easy','Medium','Hard']
 const STATUSES = [
@@ -77,7 +69,7 @@ export default function FilterBar() {
         onChange={e => set('topic', e.target.value)}
       >
         <option value="">All Topics</option>
-        {TOPICS.map(t => <option key={t} value={t}>{t}</option>)}
+        {DSA_TOPIC_ORDER.map(t => <option key={t} value={t}>{t}</option>)}
       </select>
 
       {/* Difficulty */}

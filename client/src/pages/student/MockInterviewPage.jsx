@@ -26,9 +26,10 @@ const MarkdownContent = ({ content }) => (
   <ReactMarkdown
     className="interview-markdown"
     components={{
-      code({ node, inline, className, children, ...props }) {
+      code({ node, className, children, ...props }) {
         const match = /language-(\w+)/.exec(className || '');
-        return !inline && match ? (
+        const isBlock = node?.position?.start?.line !== node?.position?.end?.line || match;
+        return isBlock && match ? (
           <SyntaxHighlighter style={oneDark} language={match[1]} PreTag="div"
             customStyle={{ margin: '0.5rem 0', borderRadius: 8, fontSize: '0.82rem' }} {...props}>
             {String(children).replace(/\n$/, '')}

@@ -10,7 +10,7 @@ import './ApplicationTrackerPage.css';
 
 const STATUS_PIPELINE = [
   { key: 'Interested', label: 'Interested', color: '#64748b', icon: '📌' },
-  { key: 'Applied', label: 'Applied', color: '#6366f1', icon: '📤' },
+  { key: 'Applied', label: 'Applied', color: '#06b6d4', icon: '📤' },
   { key: 'OA', label: 'Online Assessment', color: '#f59e0b', icon: '💻' },
   { key: 'Interview', label: 'Interview', color: '#06b6d4', icon: '🎙️' },
   { key: 'Offer', label: 'Offer', color: '#10b981', icon: '🎉' },
@@ -92,12 +92,16 @@ export default function ApplicationTrackerPage() {
 
   const handleDelete = async (id) => {
     if (!confirm('Delete this application?')) return;
+    const previous = applications;
+    // Optimistic removal
+    setApplications(prev => prev.filter(a => a._id !== id));
     try {
-      // We'll use the update endpoint to mark as deleted — or just remove from UI
-      setApplications(prev => prev.filter(a => a._id !== id));
+      await api.delete(`/student/applications/${id}`);
       toast.success('Application removed');
     } catch (err) {
-      toast.error('Failed to delete');
+      // Rollback on failure
+      setApplications(previous);
+      toast.error(err.response?.data?.message || 'Failed to delete application');
     }
   };
 

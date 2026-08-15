@@ -52,7 +52,7 @@
 .co-roles { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .co-roles-label { font-size: 0.78rem; color: var(--text3); font-weight: 600; }
 .role-pill {
-  font-size: 0.75rem; background: rgba(99,102,241,0.12); color: var(--primary-light);
+  font-size: 0.75rem; background: rgba(6,182,212,0.12); color: var(--primary-light);
   padding: 0.25rem 0.65rem; border-radius: 20px;
 }
 
@@ -65,7 +65,7 @@
   font-size: 0.8rem; color: var(--text2); cursor: pointer; transition: all 0.15s;
 }
 .co-tab-btn.active, .co-tab-btn:hover {
-  background: rgba(99,102,241,0.12); border-color: var(--primary); color: var(--text);
+  background: rgba(6,182,212,0.12); border-color: var(--primary); color: var(--text);
 }
 
 /* Tab Content */
@@ -92,8 +92,8 @@
 }
 .dsa-topic-chip {
   display: flex; align-items: center; gap: 0.4rem;
-  font-size: 0.8rem; background: rgba(99,102,241,0.08); color: var(--primary-light);
-  padding: 0.4rem 0.85rem; border-radius: 20px; border: 1px solid rgba(99,102,241,0.2);
+  font-size: 0.8rem; background: rgba(6,182,212,0.08); color: var(--primary-light);
+  padding: 0.4rem 0.85rem; border-radius: 20px; border: 1px solid rgba(6,182,212,0.2);
 }
 .dsa-note {
   display: flex; align-items: center; gap: 0.5rem;
@@ -116,7 +116,7 @@
 }
 .hr-q-num {
   font-size: 0.72rem; font-weight: 700; color: var(--primary-light);
-  background: rgba(99,102,241,0.15); padding: 0.2rem 0.5rem;
+  background: rgba(6,182,212,0.15); padding: 0.2rem 0.5rem;
   border-radius: 4px; flex-shrink: 0;
 }
 .hr-question-item p { font-size: 0.84rem; color: var(--text2); }
@@ -129,7 +129,7 @@
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   text-decoration: none; transition: all 0.15s;
 }
-.resource-card:hover { border-color: var(--primary); background: rgba(99,102,241,0.06); }
+.resource-card:hover { border-color: var(--primary); background: rgba(6,182,212,0.06); }
 .res-icon { font-size: 1.2rem; flex-shrink: 0; }
 .res-title { font-size: 0.84rem; font-weight: 600; color: var(--text); }
 .res-type { font-size: 0.72rem; color: var(--text3); text-transform: capitalize; }

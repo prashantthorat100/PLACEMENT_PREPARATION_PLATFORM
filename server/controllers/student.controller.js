@@ -248,6 +248,19 @@ exports.updateApplication = async (req, res) => {
   }
 };
 
+// @route DELETE /api/student/applications/:id
+exports.deleteApplication = async (req, res) => {
+  try {
+    const student = await Student.findOne({ userId: req.user._id });
+    if (!student) return res.status(404).json({ success: false, message: 'Student not found' });
+    const app = await Application.findOneAndDelete({ _id: req.params.id, studentId: student._id });
+    if (!app) return res.status(404).json({ success: false, message: 'Application not found' });
+    res.json({ success: true, message: 'Application deleted' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 // @route POST /api/student/activity
 exports.addActivity = async (req, res) => {
   try {

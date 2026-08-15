@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Zap, ArrowRight, Brain, Code2, FileText, Building2, Trophy, Bot, Star, Users, TrendingUp, Shield } from 'lucide-react'
+import { Zap, ArrowRight, Brain, Code2, FileText, Building2, Trophy, Bot, Star } from 'lucide-react'
 import './LandingPage.css'
 
 const features = [
@@ -21,7 +21,6 @@ const stats = [
 export default function LandingPage() {
   return (
     <div className="landing">
-      {/* Navbar */}
       <nav className="landing-nav">
         <div className="nav-logo">
           <div className="logo-icon"><Zap size={18} /></div>
@@ -37,7 +36,6 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      {/* Hero */}
       <section className="hero">
         <div className="hero-glow" />
         <div className="hero-content animate-fade-in">
@@ -49,7 +47,7 @@ export default function LandingPage() {
             <span className="gradient-text">Get Placed Faster.</span>
           </h1>
           <p className="hero-desc">
-            The ultimate platform for engineering students — AI mock interviews, resume builder,
+            The ultimate platform for engineering students: AI mock interviews, resume builder,
             DSA practice, roadmaps, and company tracking. All in one place.
           </p>
           <div className="hero-actions">
@@ -62,14 +60,12 @@ export default function LandingPage() {
           </div>
           <div className="hero-roles">
             <span>For Students</span><span className="dot">•</span>
-            <span>Faculty</span><span className="dot">•</span>
-            <span>Recruiters</span><span className="dot">•</span>
-            <span>Admins</span>
+            <span>Placement Prep</span><span className="dot">•</span>
+            <span>Career Growth</span>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
       <section className="stats-section" id="stats">
         {stats.map(({ value, label }) => (
           <div className="stat-card" key={label}>
@@ -79,7 +75,6 @@ export default function LandingPage() {
         ))}
       </section>
 
-      {/* Features */}
       <section className="features-section" id="features">
         <h2 className="section-title">Everything You Need to <span className="gradient-text">Get Placed</span></h2>
         <p className="section-desc">Comprehensive tools built specifically for engineering students targeting top companies.</p>
@@ -94,7 +89,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="cta-section">
         <div className="cta-glow" />
         <h2>Ready to Start Your Placement Journey?</h2>
@@ -104,13 +98,12 @@ export default function LandingPage() {
         </Link>
       </section>
 
-      {/* Footer */}
       <footer className="landing-footer">
         <div className="footer-logo">
           <div className="logo-icon"><Zap size={16} /></div>
           <span>PlaceMax</span>
         </div>
-        <p>© 2024 PlaceMax. Built for students, by students.</p>
+        <p>Copyright 2024 PlaceMax. Built for students, by students.</p>
       </footer>
     </div>
   )

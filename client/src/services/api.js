@@ -15,8 +15,14 @@ api.interceptors.response.use(
   (res) => res,
   (err) => {
     if (err.response?.status === 401) {
-      localStorage.removeItem('token')
-      window.location.href = '/login'
+      const requestUrl = err.config?.url || ''
+      const isSessionCheck = requestUrl.includes('/auth/me')
+      const authPaths = ['/login', '/register', '/verify-otp', '/forgot-password', '/reset-password']
+      const isOnAuthPage = authPaths.some(p => window.location.pathname.startsWith(p))
+      if (isSessionCheck && !isOnAuthPage) {
+        localStorage.removeItem('token')
+        window.location.href = '/login'
+      }
     }
     return Promise.reject(err)
   }

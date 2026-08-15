@@ -30,9 +30,10 @@ const MarkdownMessage = ({ content }) => (
   <ReactMarkdown
     className="ai-markdown"
     components={{
-      code({ node, inline, className, children, ...props }) {
+      code({ node, className, children, ...props }) {
         const match = /language-(\w+)/.exec(className || '')
-        return !inline && match ? (
+        const isBlock = node?.position?.start?.line !== node?.position?.end?.line || match
+        return isBlock && match ? (
           <div className="code-block-wrapper">
             <div className="code-block-header">
               <span className="code-lang">{match[1]}</span>
